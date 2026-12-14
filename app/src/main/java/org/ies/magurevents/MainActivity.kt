@@ -15,7 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,10 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.ies.magurevents.ui.theme.MAguReventsTheme
 
 class MainActivity : ComponentActivity() {
@@ -52,7 +58,7 @@ class MainActivity : ComponentActivity() {
 fun LoginScreen(modifier: Modifier = Modifier) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    
+
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPading ->
         Column(
             modifier = Modifier
@@ -69,25 +75,39 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
             Spacer(modifier = Modifier.height(20.dp))
 
+            Text(
+                text = " Correo electrónico",
+                fontSize = 12.sp,
+                modifier = Modifier.fillMaxWidth(). padding(22.dp, 20.dp, 20.dp, 2.dp)
+            )
+
             TextField(
                 value = email,
                 onValueChange = { newEmail -> email = newEmail },
-                label = { Text("Email") },
+                placeholder = { Text("ejemplo.tierno@gmail.com") },
+                leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Correo") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 20.dp)
             )
 
             Spacer(modifier = Modifier.height(10.dp))
 
+            Text(
+                text = " Contraseña",
+                fontSize = 12.sp,
+                modifier = Modifier.fillMaxWidth(). padding(22.dp, 15.dp, 20.dp, 2.dp)
+            )
+
             TextField(
                 value = password,
                 onValueChange = { newPassword -> password = newPassword },
-                label = { Text("Contraseña") },
+                placeholder = {Text("••••••••")},
+                leadingIcon = {Icon(Icons.Default.Lock, contentDescription = "Contraseña")},
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 20.dp)
             )
 
             Spacer(modifier = Modifier.height(7.dp))
@@ -113,7 +133,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
             TextButton(
                 onClick = {
-
+                    
                 }
             ) { Text("¿No tienes cuenta? ¡Regístrate!") }
 
