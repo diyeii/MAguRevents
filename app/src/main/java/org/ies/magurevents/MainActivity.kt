@@ -1,6 +1,7 @@
 package org.ies.magurevents
 
 import android.os.Bundle
+import android.widget.Space
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,8 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -78,7 +81,9 @@ fun LoginScreen(modifier: Modifier = Modifier) {
             Text(
                 text = " Correo electrónico",
                 fontSize = 12.sp,
-                modifier = Modifier.fillMaxWidth(). padding(22.dp, 20.dp, 20.dp, 2.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 20.dp, 20.dp, 2.dp)
             )
 
             TextField(
@@ -96,14 +101,16 @@ fun LoginScreen(modifier: Modifier = Modifier) {
             Text(
                 text = " Contraseña",
                 fontSize = 12.sp,
-                modifier = Modifier.fillMaxWidth(). padding(22.dp, 15.dp, 20.dp, 2.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 15.dp, 20.dp, 2.dp)
             )
 
             TextField(
                 value = password,
                 onValueChange = { newPassword -> password = newPassword },
-                placeholder = {Text("••••••••")},
-                leadingIcon = {Icon(Icons.Default.Lock, contentDescription = "Contraseña")},
+                placeholder = { Text("••••••••") },
+                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Contraseña") },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -133,7 +140,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
             TextButton(
                 onClick = {
-                    
+
                 }
             ) { Text("¿No tienes cuenta? ¡Regístrate!") }
 
@@ -156,63 +163,108 @@ fun RegisterScreen(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .padding(innerPading)
                 .fillMaxSize(),
-            verticalArrangement = Arrangement.SpaceEvenly,
+            verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
             Image(
                 painter = painterResource(R.drawable.logo),
                 contentDescription = "Logo AGU",
                 modifier = Modifier.size(150.dp)
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = "Nombre",
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 2.dp, 20.dp, 1.dp)
+            )
 
             TextField(
                 value = name,
                 onValueChange = { newName -> name = newName },
-                label = { Text("Nombre") },
+                placeholder = { Text("Agustín") },
+                leadingIcon = { Icon(Icons.Default.Person, contentDescription = "Nombre") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp, 4.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 18.dp)
             )
 
+
+            Text(
+                text = "Apellidos",
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 2.dp, 20.dp, 1.dp)
+            )
 
             TextField(
                 value = surname,
                 onValueChange = { newSurname -> surname = newSurname },
-                label = { Text("Apellidos") },
+                placeholder = { Text("García Sánchez") },
+                leadingIcon = { Icon(Icons.Default.Badge, contentDescription = "Apellidos") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp, 4.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 18.dp)
+            )
+
+            Text(
+                text = "Correo",
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 2.dp, 20.dp, 1.dp)
             )
 
             TextField(
                 value = email,
                 onValueChange = { newEmail -> email = newEmail },
-                label = { Text("Email") },
+                placeholder = { Text("ejemplo.tierno@gmail.com") },
+                leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp, 4.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 18.dp)
+            )
+
+            Text(
+                text = "Contraseña",
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 2.dp, 20.dp, 1.dp)
             )
 
             TextField(
                 value = password,
                 onValueChange = { newPassword -> password = newPassword },
-                label = { Text("Contraseña") },
+                placeholder = { Text("••••••••") },
+                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Contraseña") },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp, 4.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 18.dp)
+            )
+
+            Text(
+                text = "Repite la contraseña",
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp, 2.dp, 20.dp, 1.dp)
             )
 
             TextField(
                 value = repitPassword,
                 onValueChange = { newRepitPassword -> repitPassword = newRepitPassword },
-                label = { Text("Repite contraseña") },
+                placeholder = { Text("••••••••") },
+                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Contraseña2") },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp, 4.dp)
+                    .padding(20.dp, 2.dp, 20.dp, 18.dp)
             )
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
